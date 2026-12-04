@@ -23,6 +23,7 @@ let presentationDone = false;
 let path;
 let fs;
 let mySensorsInterface;
+let usedResourceReported = false;
 try {
     serialport = require('serialport'); // .SerialPort;
 } catch (e) {
@@ -422,7 +423,12 @@ function updateSketchName(id, name) {
 }
 
 // Report the server port or the serial port of the configured type to js-controller 8+
+// only once: onCreated is called again when the serial port is reopened after an error
 function reportUsedResource() {
+    if (usedResourceReported) {
+        return;
+    }
+    usedResourceReported = true;
     const port = parseInt(adapter.config.port, 10) || 5003;
     const bind = adapter.config.bind;
     if (adapter.config.type === 'tcp') {

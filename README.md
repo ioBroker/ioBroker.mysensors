@@ -32,7 +32,7 @@ sudo apt-get install python2.7
 
 ### **WORK IN PROGRESS**
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-* (@GermanBluefox) The used server port or serial port is reported to js-controller 8, which warns when a port is used twice. In the TCP client mode, the port of the gateway is no longer listed as used
+- (@GermanBluefox) The used server port or serial port is reported to js-controller 8, which warns when a port is used twice. In the TCP client mode, the port of the gateway is no longer listed as used
 
 ### 3.0.0 (2022-03-21)
 * (bluefox) Updated serialport package
