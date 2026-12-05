@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "mysensors",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "news": {
+      "3.1.0": {
+        "en": "Adapter requires js-controller >= 6.0.11 now.\nThe used server port or serial port is reported to js-controller 8, which warns when a port is used twice. In the TCP client mode, the port of the gateway is no longer listed as used",
+        "de": "Adapter benötigt jetzt js-controller >= 6.0.11.\nDer benutzte Server-Port oder die serielle Schnittstelle wird an js-controller 8 gemeldet, der warnt, wenn ein Port doppelt benutzt wird. Im TCP-Client-Modus wird der Port des Gateways nicht mehr als benutzt gelistet",
+        "ru": "Теперь для адаптера требуется js-контроллер >= 6.0.11.\nИспользуемый порт сервера или последовательный порт сообщается в js-controller 8, который предупреждает, если порт используется дважды. В режиме TCP-клиента порт шлюза больше не указан как используемый",
+        "pt": "O adaptador agora exige js-controller >= 6.0.11.\nA porta do servidor ou a porta serial usada é relatada ao js-controller 8, que avisa quando uma porta é usada duas vezes. No modo cliente TCP, a porta do gateway não é mais listada como usada",
+        "nl": "Voor de adapter is nu een js-controller >= 6.0.11 nodig.\nDe gebruikte serverpoort of seriële poort wordt gerapporteerd aan js-controller 8, die waarschuwt wanneer een poort twee keer wordt gebruikt. In de TCP-clientmodus wordt de poort van de gateway niet langer als gebruikt vermeld",
+        "fr": "L'adaptateur nécessite maintenant js-controller >= 6.0.11.\nLe port serveur ou le port série utilisé est signalé à js-controller 8, qui avertit lorsqu'un port est utilisé deux fois. En mode client TCP, le port de la passerelle n'est plus indiqué comme utilisé",
+        "it": "L'adattatore ora richiede js-controller >= 6.0.11.\nLa porta del server o la porta seriale usata viene segnalata a js-controller 8, che avvisa se una porta è usata due volte. In modalità client TCP, la porta del gateway non è più elencata come usata",
+        "es": "El adaptador ahora requiere js-controller >= 6.0.11.\nEl puerto del servidor o serie utilizado se envía al js-controller 8, que avisa cuando un puerto se usa dos veces. En el modo cliente TCP, el puerto de la pasarela ya no aparece como usado",
+        "pl": "Adapter wymaga teraz js-controller >= 6.0.11.\nUżywany port serwera lub port szeregowy jest zgłaszany do js-controller 8, który ostrzega, gdy port jest używany dwukrotnie. W trybie klienta TCP port bramy nie jest już wymieniony jako używany",
+        "uk": "Для адаптера зараз потрібен js-контролер >= 6.0.11.\nВикористовуваний порт сервера або послідовний порт повідомляється js-controller 8, який попереджає, коли порт використовується двічі. У режимі клієнта TCP порт шлюзу більше не вказано як використовуваний",
+        "zh-cn": "适配器现在需要 js-controller >= 6.0.11。\n将使用的服务器端口或串行端口报告给 js-controller 8，当一个端口被使用两次时，它会发出警告。在 TCP 客户端模式下，网关的端口不再列为已用端口"
+      },
       "3.0.0": {
         "en": "Updated serialport package",
         "de": "Serialport-Paket aktualisiert",
@@ -73,17 +86,6 @@
         "it": "Aggiunti nuovi oggetti (libreria 2.3.x). Aggiunto supporto per i nodi dormienti",
         "es": "Se agregaron nuevos objetos (biblioteca 2.3.x). Se agregó soporte para nodos dormidos",
         "pl": "Dodano nowe obiekty (biblioteka 2.3.x). Dodano obsługę węzłów do spania"
-      },
-      "1.2.1": {
-        "en": "Updating for Admin v3",
-        "de": "Aktualisierung für Admin v3",
-        "ru": "Обновление для Admin v3",
-        "pt": "Atualizando para Admin v3",
-        "nl": "Updaten voor Admin v3",
-        "fr": "Mise à jour pour Admin v3",
-        "it": "Aggiornamento per Admin v3",
-        "es": "Actualizando para Admin v3",
-        "pl": "Aktualizowanie dla administratora v3"
       }
     },
     "titleLang": {
