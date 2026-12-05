@@ -1,5 +1,5 @@
 const expect = require('chai').expect;
-const setup  = require('./lib/setup');
+const setup  = require('@iobroker/legacy-testing');
 const net    = require('net');
 const fs     = require('fs');
 

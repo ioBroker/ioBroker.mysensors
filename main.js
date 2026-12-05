@@ -9,6 +9,7 @@ const Parses      = require('sensors');
 const MySensors   = require('./lib/mysensors');
 const getMeta     = require('./lib/getmeta').getMetaInfo;
 const getMeta2    = require('./lib/getmeta').getMetaInfo2;
+const { registerUsedResource } = require('./lib/usedResources');
 const adapterName = require('./package.json').name.split('.').pop();
 
 const floatRegEx = /^[+-]?\d+(\.\d*)$/;
@@ -22,6 +23,7 @@ let presentationDone = false;
 let path;
 let fs;
 let mySensorsInterface;
+let usedResourceReported = false;
 try {
     serialport = require('serialport'); // .SerialPort;
 } catch (e) {
@@ -420,6 +422,29 @@ function updateSketchName(id, name) {
     });
 }
 
+// Report the server port or the serial port of the configured type to js-controller 8+
+// only once: onCreated is called again when the serial port is reopened after an error
+function reportUsedResource() {
+    if (usedResourceReported) {
+        return;
+    }
+    usedResourceReported = true;
+    const port = parseInt(adapter.config.port, 10) || 5003;
+    const bind = adapter.config.bind;
+    if (adapter.config.type === 'tcp') {
+        registerUsedResource(adapter, 'tcpPort', bind ? {port, bind} : {port}).catch(() => {});
+    } else if (adapter.config.type === 'udp') {
+        if (adapter.config.mode === 'server') {
+            registerUsedResource(adapter, 'udpPort', bind ? {port, bind} : {port}).catch(() => {});
+        }
+    } else if (adapter.config.type !== 'tcpclient' && adapter.config.comName) {
+        registerUsedResource(adapter, 'serialPort', {
+            port: adapter.config.comName,
+            baudRate: parseInt(adapter.config.baudRate, 10) || 115200
+        }).catch(() => {});
+    }
+}
+
 function main() {
     console.log('1 OPEN SOCKET!');
 
@@ -462,6 +487,9 @@ function main() {
         }
 
         mySensorsInterface = new MySensors(adapter.config, adapter.log, error => {
+            // the server or the serial port is open now
+            reportUsedResource();
+
             // if object created
             mySensorsInterface.write('0;0;3;0;14;Gateway startup complete');
 
